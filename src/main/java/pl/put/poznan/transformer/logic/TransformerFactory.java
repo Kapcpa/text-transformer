@@ -54,7 +54,7 @@ public class TransformerFactory {
         // register("abbreviate", pl.put.poznan.transformer.logic.transforms.AbbreviateTransformer::new);
 
         // #23 rozwijanie skrotow
-        // register("expand", pl.put.poznan.transformer.logic.transforms.ExpandAbbreviationsTransformer::new);
+        register("expand", pl.put.poznan.transformer.logic.transforms.ExpandAbbreviationsTransformer::new);
     }
 
     /**
