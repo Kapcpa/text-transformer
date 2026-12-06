@@ -45,7 +45,7 @@ public class TransformerFactory {
         register("capitalize", pl.put.poznan.transformer.logic.transforms.CapitalizeTransformer::new);
 
         // #12 inverse
-        // register("inverse", pl.put.poznan.transformer.logic.transforms.InverseTransformer::new);
+        register("inverse", pl.put.poznan.transformer.logic.transforms.InverseTransformer::new);
 
         // #15 liczby na tekst
         // register("numbers", pl.put.poznan.transformer.logic.transforms.NumberToWordsTransformer::new);
