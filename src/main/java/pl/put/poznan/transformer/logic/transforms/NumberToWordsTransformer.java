@@ -14,19 +14,17 @@ import pl.put.poznan.transformer.logic.TransformerDecorator;
  * {@value PolishNumberWords#MAX} and decimal numbers with 1 or 2 fractional digits
  * separated by a comma or dot (e.g. {@code 12,5 -> dwanaście i pięć dziesiątych}).
  * Numbers outside the supported range, attached to letters (e.g. {@code v2}),
- * or having more than two decimal places are left unchanged. A minus sign directly before
- * a number makes it negative (left unchanged), unless it stands between two digits, where
- * it is treated as a range: {@code 8-16 -> osiem-szesnaście}.</p>
+ * or having more than two decimal places are left unchanged.</p>
  */
 public class NumberToWordsTransformer extends TransformerDecorator {
 
     /**
      * Matches standalone non-negative numbers (not preceded by a letter, digit, comma,
-     * dot, or a minus sign that does not follow a digit, and not followed by a letter, digit,
-     * or another decimal separator with digits) with an optional 1- or 2-digit fractional part.
+     * dot, or minus sign, and not followed by a letter, digit, or another decimal separator
+     * with digits) with an optional 1- or 2-digit fractional part.
      */
     private static final Pattern NUMBER_PATTERN = Pattern.compile(
-            "(?<![\\p{L}\\p{N}.,])(?<![^\\p{N}]-)(?<!^-)(\\d+)(?:[.,](\\d{1,2}))?(?![\\p{L}\\p{N}]|[.,]\\d)");
+            "(?<![\\p{L}\\p{N}.,-])(\\d+)(?:[.,](\\d{1,2}))?(?![\\p{L}\\p{N}]|[.,]\\d)");
 
     /**
      * Creates the transformation on top of another transformer.

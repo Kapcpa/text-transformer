@@ -54,12 +54,6 @@ class NumberToWordsTransformerTest {
     }
 
     @Test
-    void convertsBothEndsOfRange() {
-        assertThat(transformer.transform("Otwarte 8-16, ujemna -5"))
-                .isEqualTo("Otwarte osiem-szesnaście, ujemna -5");
-    }
-
-    @Test
     void returnsEmptyTextUnchanged() {
         assertThat(transformer.transform("")).isEmpty();
     }
