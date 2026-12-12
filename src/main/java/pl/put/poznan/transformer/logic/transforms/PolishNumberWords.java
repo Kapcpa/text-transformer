@@ -128,17 +128,17 @@ public final class PolishNumberWords {
      * @return number in words using feminine forms {@code "jedna"} and {@code "dwie"}
      */
     private static String feminineNumberToWords(int number) {
-    if (number == 1) {
-        return "jedna";
+        if (number == 1) {
+            return "jedna";
+        }
+        if (number == 2) {
+            return "dwie";
+        }
+        if (number > 20 && number % 10 == 2) {
+            return TENS[number / 10] + " dwie";
+        }
+        return integerToWords(number);
     }
-    if (number == 2) {
-        return "dwie";
-    }
-    if (number > 20 && number % 10 == 2) {
-        return TENS[number / 10] + " dwie";
-    }
-    return integerToWords(number);
-}
 
     /**
      * Selects the inflected Polish denominator ("dziesiąta/dziesiąte/dziesiątych"
