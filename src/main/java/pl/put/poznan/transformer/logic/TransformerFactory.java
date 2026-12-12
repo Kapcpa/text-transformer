@@ -51,7 +51,7 @@ public class TransformerFactory {
         // register("numbers", pl.put.poznan.transformer.logic.transforms.NumberToWordsTransformer::new);
 
         // #20 skroty
-        // register("abbreviate", pl.put.poznan.transformer.logic.transforms.AbbreviateTransformer::new);
+        register("abbreviate", pl.put.poznan.transformer.logic.transforms.AbbreviateTransformer::new);
 
         // #23 rozwijanie skrotow
         register("expand", pl.put.poznan.transformer.logic.transforms.ExpandAbbreviationsTransformer::new);
