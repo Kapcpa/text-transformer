@@ -20,11 +20,12 @@ public class NumberToWordsTransformer extends TransformerDecorator {
 
     /**
      * Matches standalone non-negative numbers (not preceded by a letter, digit, comma,
-     * dot, or minus sign, and not followed by a letter, digit, or another decimal separator
-     * with digits) with an optional 1- or 2-digit fractional part.
+     * dot, or a unary minus sign not preceded by a digit, and not followed by a letter,
+     * digit, or another decimal separator with digits) with an optional 1- or 2-digit
+     * fractional part.
      */
     private static final Pattern NUMBER_PATTERN = Pattern.compile(
-            "(?<![\\p{L}\\p{N}.,-])(\\d+)(?:[.,](\\d{1,2}))?(?![\\p{L}\\p{N}]|[.,]\\d)");
+            "(?<![\\p{L}\\p{N}.,])(?<!(?<!\\d)-)(\\d+)(?:[.,](\\d{1,2}))?(?![\\p{L}\\p{N}]|[.,]\\d)");
 
     /**
      * Creates the transformation on top of another transformer.

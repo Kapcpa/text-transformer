@@ -69,6 +69,11 @@ classDiagram
         class CapitalizeTransformer
         class InverseTransformer
         class NumberToWordsTransformer
+        class PolishNumberWords {
+            +int MAX$
+            +integerToWords(int number)$ String
+            +decimalToWords(int integerPart, String fractionalDigits)$ String
+        }
         class AbbreviateTransformer
         class ExpandAbbreviationsTransformer
     }
@@ -92,6 +97,7 @@ classDiagram
     TransformerDecorator <|-- NumberToWordsTransformer
     TransformerDecorator <|-- AbbreviateTransformer
     TransformerDecorator <|-- ExpandAbbreviationsTransformer
+    NumberToWordsTransformer ..> PolishNumberWords : uses
 ```
 
 Żądanie `["inverse", "upper"]` daje `UpperCaseTransformer(InverseTransformer(PlainText))`.

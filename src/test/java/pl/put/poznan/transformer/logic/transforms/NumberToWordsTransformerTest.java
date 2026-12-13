@@ -63,4 +63,9 @@ class NumberToWordsTransformerTest {
         assertThat(new TransformerFactory().create(List.of("numbers", "upper")).transform("mam 21 lat"))
                 .isEqualTo("MAM DWADZIEŚCIA JEDEN LAT");
     }
+    @Test
+    void convertsHyphenatedNumberRanges() {
+        assertThat(transformer.transform("Godziny pracy 8-16 oraz 1,5-2,5 godziny"))
+                .isEqualTo("Godziny pracy osiem-szesnaście oraz jeden i pięć dziesiątych-dwa i pięć dziesiątych godziny");
+    }
 }
